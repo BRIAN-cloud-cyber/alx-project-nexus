@@ -9,13 +9,13 @@ class RegisterSerializer(serializers.ModelSerializer):
         model=CustomUser
         fields=['username','email','password']
 
-def create(self, validated_data):  # CREATING NEW USER 
-    user=CustomUser.objects.create_user(
-        username=validated_data['username'],
-        email=validated_data['email'],
-        password=validated_data['password']
-    )
-    return user
+    def create(self, validated_data):  # CREATING NEW USER 
+        user=CustomUser.objects.create_user(
+            username=validated_data['username'],
+            email=validated_data['email'],
+            password=validated_data['password']
+        )
+        return user
 
 class LoginSerializer(serializers.Serializer): # LOGIN DETAILS 
     username=serializers.CharField()

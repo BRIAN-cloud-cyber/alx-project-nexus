@@ -1,6 +1,9 @@
 from rest_framework import generics
 from .models import Category, Product
 from .serializers import CategorySerializer, ProductSerializer
+from rest_framework.views import APIView
+
+from django.http import JsonResponse 
 
 # -------------------
 # Category Views
@@ -10,6 +13,8 @@ from .serializers import CategorySerializer, ProductSerializer
 class CategoryListCreateView(generics.ListCreateAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
+
+    
 
 # Retrieve, update, or delete a single category
 class CategoryRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):

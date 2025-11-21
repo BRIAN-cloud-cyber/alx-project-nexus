@@ -56,7 +56,9 @@ INSTALLED_APPS = [
     'Products',
     'Order',
     
-    'Review'
+    'Review',
+    'Cart',
+    'payments'
 
 ]
 

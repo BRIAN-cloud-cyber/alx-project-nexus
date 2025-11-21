@@ -22,6 +22,12 @@ class Product(models.Model):
     stock = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    
+
+    @property
+    def in_stock(self):
+        return self.stock > 0
+    
 
     def __str__(self):
         return self.name    

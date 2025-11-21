@@ -17,7 +17,7 @@ class Order(models.Model):
     quantity = models.IntegerField()
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
     order_date = models.DateTimeField(auto_now_add=True)            
-    status = models.CharField(max_length=50, default='Pending')
+    status = models.CharField(max_length=50, default='Pending',choices=STATUS_CHOICES)
 
     def __str__(self):
         return f"order {self.order_id} by {self.user.username}"
